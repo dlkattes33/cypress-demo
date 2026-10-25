@@ -1,32 +1,28 @@
 pipeline {
   agent any
-
-  tools {
-    nodejs "Node20"
-  }
+  tools { nodejs "Node20" }
 
   stages {
-
     stage('Install Dependencies') {
+      steps { sh 'npm ci' }
+    }
+    stage('Diagnose Cypress') {
       steps {
-        sh 'npm ci'
+        sh 'node -v && npm -v'
+        sh 'npx cypress install'
+        sh 'npx cypress verify'
       }
     }
-
     stage('Run Cypress Tests') {
       steps {
         sh 'npx cypress run --reporter junit --reporter-options "mochaFile=cypress/results/results-[hash].xml,toConsole=false"'
       }
     }
-
-    stage('Archive Results') {
-        steps {
-            archiveArtifacts artifacts: 'cypress/screenshots/**', allowEmptyArchive: true
-            archiveArtifacts artifacts: 'cypress/results/*.xml', allowEmptyArchive: true
-
-            // Jenkins prefers this exact glob pattern for Cypress JUnit output
-            junit testResults: 'cypress/results/*.xml', allowEmptyResults: true
-          }
-        }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'cypress/screenshots/**, cypress/videos/**, cypress/results/*.xml', allowEmptyArchive: true
+      junit testResults: 'cypress/results/*.xml', allowEmptyResults: true
+    }
   }
 }
