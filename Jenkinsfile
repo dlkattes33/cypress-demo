@@ -8,7 +8,7 @@ pipeline {
     }
     stage('Network Test') {
       steps {
-        bat 'curl -I https://example.cypress.io/commands/cookies'
+        sh 'curl -I https://example.cypress.io/commands/cookies'
       }
     }
     stage('Diagnose Cypress') {
