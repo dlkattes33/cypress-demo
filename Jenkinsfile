@@ -6,6 +6,11 @@ pipeline {
     stage('Install Dependencies') {
       steps { sh 'npm ci' }
     }
+    stage('Network Test') {
+      steps {
+        bat 'curl -I https://example.cypress.io/commands/cookies'
+      }
+    }
     stage('Diagnose Cypress') {
       steps {
         sh 'node -v && npm -v'
