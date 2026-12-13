@@ -1,6 +1,11 @@
 pipeline {
   agent any
+  
   tools { nodejs "Node22" }
+
+  options {
+        ansiColor('xterm')}
+  
 
   stages {
     stage('Install Dependencies') {
