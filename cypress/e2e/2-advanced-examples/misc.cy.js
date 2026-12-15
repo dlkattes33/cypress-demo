@@ -55,7 +55,7 @@ context('Misc', () => {
       }
       else {
         cy.task('exec', 'pwd')
-          .its('code ').should('eq', 0)
+          .its('code').should('eq', 0)
       }
     }
   })
