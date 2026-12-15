@@ -37,25 +37,25 @@ context('Misc', () => {
       return
     }
 
-    cy.exec('echo Jane Lane')
+    cy.task('echo', 'Jane Lane')
       .its('stdout').should('contain', 'Jane Lane')
 
     if (Cypress.platform === 'win32') {
-      cy.exec(`print ${Cypress.config('configFile')}`)
+      cy.task(`print ${Cypress.config('configFile')}`)
         .its('stderr').should('be.empty')
     }
     else {
-      cy.exec(`cat ${Cypress.config('configFile')}`)
+      cy.task('exec', `cat ${Cypress.config('configFile')}`)
         .its('stderr').should('be.empty')
 
       cy.log(`Cypress version ${Cypress.version}`)
       if (Cypress.version.split('.').map(Number)[0] < 15) {
-        cy.exec('pwd')
+        cy.task('exec', 'pwd')
           .its('code').should('eq', 0)
       }
       else {
-        cy.exec('pwd')
-          .its('exitCode').should('eq', 0)
+        cy.task('exec', 'pwd')
+          .its('code ').should('eq', 0)
       }
     }
   })
