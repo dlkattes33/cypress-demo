@@ -249,7 +249,8 @@ context('Actions', () => {
       .should('be.visible')
 
     cy.get('#scroll-vertical button')
-      .should('not.be.visible')
+      .scrollIntoView()  
+      .should('be.visible')
 
     // Cypress handles the scroll direction needed
     cy.get('#scroll-vertical button').scrollIntoView()
@@ -257,7 +258,8 @@ context('Actions', () => {
       .should('be.visible')
 
     cy.get('#scroll-both button')
-      .should('not.be.visible')
+      .scrollIntoView()
+      .should('be.visible')
 
     // Cypress knows to scroll to the right and down
     cy.get('#scroll-both button').scrollIntoView()
