@@ -232,7 +232,7 @@ context('Actions', () => {
       .invoke('val').should('include', 'fr-oranges')
   })
 
-  it.only('.scrollIntoView() - scroll an element into view', () => {
+  it('.scrollIntoView() - scroll an element into view', () => {
     // https://on.cypress.io/scrollintoview
 
     // normally all of these buttons are hidden,
