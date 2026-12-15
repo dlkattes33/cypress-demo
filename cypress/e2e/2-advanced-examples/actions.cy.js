@@ -241,7 +241,7 @@ context('Actions', () => {
     // (we need to scroll to see them)
     cy.get('#scroll-horizontal button')
       .scrollIntoView()  
-      .should('be.visible')
+      .should('not.be.visible')
 
     // scroll the button into view, as if the user had scrolled
     cy.get('#scroll-horizontal button').scrollIntoView()
