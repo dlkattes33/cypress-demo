@@ -25,7 +25,7 @@ pipeline {
     }
     stage('Run Cypress Tests') {
       steps {
-        sh 'npx cypress run --reporter junit --reporter-options "mochaFile=cypress/results/results-[hash].xml,toConsole=false"'
+        sh 'npx cypress run -- browser chrome --reporter junit --reporter-options "mochaFile=cypress/results/results-[hash].xml,toConsole=false"'
       }
     }
   }
