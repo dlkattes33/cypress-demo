@@ -30,10 +30,21 @@ pipeline {
       }
     }
     stage('Run Cypress Tests') {
-      steps {
-        sh 'npx cypress run --browser chrome --reporter junit --reporter-options "mochaFile=cypress/results/results-[hash].xml,toConsole=false"'
-      }
-    }
+  steps {
+    sh '''
+      mkdir -p cypress/results
+
+      # Remove JUnit reports from previous builds
+      rm -f cypress/results/*.xml
+
+      # Run Cypress in headless Chrome
+      npx cypress run \
+        --browser chrome \
+        --reporter junit \
+        --reporter-options "mochaFile=cypress/results/results-[hash].xml,toConsole=false"
+    '''
+     }
+   }
   }
   post {
     always {
