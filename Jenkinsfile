@@ -11,6 +11,12 @@ pipeline {
     stage('Install Dependencies') {
       steps { sh 'npm ci' }
     }
+    stage('Browser Check') {
+    steps {
+        sh 'google-chrome --version'
+        sh 'npx cypress info'
+      }
+  }
     stage('Network Test') {
       steps {
         sh 'curl -I https://example.cypress.io/commands/cookies'
