@@ -45,16 +45,16 @@ context('Misc', () => {
         .its('stderr').should('be.empty')
     }
     else {
-      cy.task('exec', `cat ${Cypress.config('configFile')}`)
+      cy.task('task', `cat ${Cypress.config('configFile')}`)
         .its('stderr').should('be.empty')
 
       cy.log(`Cypress version ${Cypress.version}`)
       if (Cypress.version.split('.').map(Number)[0] < 15) {
-        cy.task('exec', 'pwd')
+        cy.task('task', 'pwd')
           .its('code').should('eq', 0)
       }
       else {
-        cy.task('exec', 'pwd')
+        cy.task('task', 'pwd')
           .its('code').should('eq', 0)
       }
     }
