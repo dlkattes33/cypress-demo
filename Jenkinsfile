@@ -12,7 +12,7 @@ pipeline {
       steps { sh 'npm ci' }
     }
     stage('Browser Check') {
-    steps {
+      steps {
         sh 'google-chrome --version'
         sh 'npx cypress info'
       }
