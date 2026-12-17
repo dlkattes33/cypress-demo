@@ -48,8 +48,8 @@ pipeline {
   }
   post {
     always {
-      archiveArtifacts artifacts: 'cypress/screenshots/**, cypress/videos/**, cypress/results/*.xml', allowEmptyArchive: true
-      junit testResults: 'cypress/results/*.xml', allowEmptyResults: true
+      archiveArtifacts artifacts: 'cypress/screenshots/**, cypress/videos/**, cypress/results/*.xml', allowEmptyArchive: false
+      junit testResults: 'cypress/results/*.xml', allowEmptyResults: false
     }
   }
 }
