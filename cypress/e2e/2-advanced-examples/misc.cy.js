@@ -25,3 +25,4 @@ context('Misc', () => {
 
     cy.focused().should('have.id', 'description')
   })
+})
