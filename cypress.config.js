@@ -8,7 +8,14 @@ module.exports = defineConfig({
   },
   e2e: {
     setupNodeEvents(on, config) {
-      // implement node event listeners here
-    },
+  on('task', {
+    echo(message) {
+      console.log(message ?? 'Echo task executed');
+      return message ?? null;
+    }
+  });
+
+  return config;
+}
   },
 });
